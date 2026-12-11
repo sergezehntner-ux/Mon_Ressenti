@@ -72,3 +72,11 @@ header{height:auto;min-height:90px;padding:12px 18px;gap:10px}.brand{gap:14px;mi
 
 /* Bibliothèque compacte */
 .lib-catalog{width:100%;margin:8px 0 10px;min-height:52px;font-size:1.15rem!important}.lib-catalog[hidden]{display:none!important}.lib-shelf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}.lib-shelf-button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:76px;padding:8px;border:1px solid #c5d9d9;border-radius:12px;background:#fff;color:#183d43;font:inherit;cursor:pointer;min-width:0;text-align:center}.lib-shelf-button strong,.lib-shelf-button small{display:block;overflow-wrap:anywhere}.lib-shelf-button strong{font-size:1rem}.lib-shelf-button small{font-size:.85rem;color:#38555b;margin-top:3px}.lib-icon{font-size:1.65rem;flex-shrink:0}.lib-all{margin-top:5px}.lib-shelf-grid .button{white-space:normal;min-width:0}.lib #lib-q{width:100%;box-sizing:border-box}
+
+/* v0.4.2 — commandes persistantes */
+.mr-page-back,.mr-lib-back{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:8;box-shadow:0 2px 9px #153e4533}
+#screen{padding-bottom:65px}#screen:has(.mr-lib-back) .mr-page-back{display:none}
+.mr-floating-actions{position:sticky;bottom:0;z-index:4;justify-content:flex-end;background:#edf4f3;padding:8px 0;margin-top:12px;border-top:1px solid #cbdcda}
+dialog .mr-floating-actions{background:white;bottom:0}dialog{max-height:90dvh;overflow:auto}.mr-image-close{position:sticky;top:0;z-index:2;float:right}
+#entry>.mr-floating-actions{bottom:calc(58px + env(safe-area-inset-bottom))}
+.lib-check{display:flex;align-items:center;gap:8px;padding:6px}.lib-check input{width:auto;flex:none}
