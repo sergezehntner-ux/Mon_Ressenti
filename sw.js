@@ -1,6 +1,6 @@
-// v0.4.5 — fichiers applicatifs prioritaires au réseau, secours hors connexion.
-const CACHE='mon-ressenti-v0.4.5-recherche-20261015';
-const FILES=['./','./index.html','./style.css','./app.js','./report.js','./style.css?v=0.4.5','./app.js?v=0.4.5','./report.js?v=0.4.5','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+// v0.4.6 — fichiers applicatifs prioritaires au réseau, secours hors connexion.
+const CACHE='mon-ressenti-v0.4.6-recherche-20261015';
+const FILES=['./','./index.html','./style.css','./app.js','./report.js','./style.css?v=0.4.6','./app.js?v=0.4.6','./report.js?v=0.4.6','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==self.location.origin)return;
