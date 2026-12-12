@@ -1,4 +1,4 @@
-// Mon Ressenti v0.4.13
+// Mon Ressenti v0.4.14
 'use strict';
 const MR_REHAB_TYPE='Rééducation de la hyposensibilité';
 function mrIsLegacyRehabGroup(name){return String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim()==='reeducation de la hyposensibilite';}
@@ -137,7 +137,7 @@ const MR_GROUPS={
 const mrSort=arr=>[...new Set(arr.filter(Boolean))].sort((x,y)=>x.localeCompare(y,'fr',{sensitivity:'base'}));
 // Lecture seule des champs historiques MMP : leurs intitulés sont conservés tels quels.
 const MR_LEGACY_FIELDS={locations:['Endroit','Endroits'],symptoms:['Autres symptômes associés'],features:['Caractéristiques'],aggravating:['Facteurs Aggravants'],medications:['Médicaments'],interventions:['Interventions'],environment:['Environnements','Environnement'],tags:['Activités Significatives','Activités significatives']};
-// v0.4.13 : retrouver les valeurs des enregistrements MMP sans modifier les données.
+// v0.4.14 : retrouver les valeurs des enregistrements MMP sans modifier les données.
 // La clé d'affichage « activities » correspond à la clé de stockage « tags ».
 function mrHistoricalValues(r,key){
  const values=[];
@@ -311,10 +311,10 @@ function mrWireFactorManager(data){
   }catch(e){alert('Modification interrompue : '+e.message)}
  };
 }
-function settings(){return heading('Réglages','Profil, sauvegardes et importations.')+`<div class="card"><h2>Profil</h2><p class="muted">Informations reprises dans les trois rapports. Enregistrement local.</p><div class="mr-profile-fields"><label>Prénom<input id="mr-profile-firstName" type="text" value="${esc(localStorage.getItem('mr-report-firstName')||'')}"></label><label>Nom<input id="mr-profile-lastName" type="text" value="${esc(localStorage.getItem('mr-report-lastName')||'')}"></label><label>Date de naissance<input id="mr-profile-dob" type="date" value="${esc(localStorage.getItem('mr-report-dob')||'')}"></label><label>Date des premiers symptômes<input id="mr-profile-onset" type="date" value="${esc(localStorage.getItem('mr-report-onset')||'')}"></label><label>Localisation initiale<input id="mr-profile-initialLocation" type="text" value="${esc(localStorage.getItem('mr-report-initialLocation')||'')}"></label><label>Date du diagnostic<input id="mr-profile-diagnosisDate" type="date" value="${esc(localStorage.getItem('mr-report-diagnosisDate')||'')}"></label><label>Syndrome / diagnostic déclaré<input id="mr-profile-syndrome" type="text" value="${esc(localStorage.getItem('mr-report-syndrome')||'')}"></label></div><button type="button" class="button" id="mr-profile-save">Enregistrer le profil</button><span id="mr-profile-feedback" class="muted"></span></div><div class="card"><h2>Sauvegarder et restaurer</h2><p class="muted">Sauvegarde complète JSON. La restauration fusionne par identifiant.</p><div class="actions"><button class="button" id="backup">Sauvegarder JSON</button><button class="button secondary" id="csv">Exporter CSV</button><label class="button secondary" for="restore">Importer JSON</label><input type="file" id="restore" accept=".json,application/json" hidden></div></div><div class="card"><h2>Migration MMP · transfert définitif</h2><p>Importer le fichier JSON privé préparé à partir du rapport complet du 13.10.2026. Aucun document n’est envoyé à GitHub.</p><label class="button" for="mmpfile">Choisir le fichier MMP JSON</label><input type="file" id="mmpfile" accept=".json,application/json" hidden><div id="mmp-preview" class="footnote"></div><p class="footnote">Les heures MMP disponibles sont conservées. Les notes des bilans non encore extraites du PDF restent inconnues. Les champs originaux sont conservés.</p><button class="button secondary" id="mmpclear">Effacer uniquement les imports MMP</button></div><div class="card"><h2>Nettoyage de la rééducation</h2><p class="muted">Supprimer l’ancien groupe de cases « Rééducation de la hyposensibilité » créé dans les facteurs de douleur, sans supprimer les autres groupes ni les enregistrements. Une sauvegarde JSON est téléchargée avant toute modification.</p><button type="button" class="button secondary" id="mr-rehab-clean">Nettoyer les anciens champs</button></div><div class="card"><h2>Gestion des facteurs</h2><p class="muted">Renommer, fusionner ou supprimer un terme dans tous les enregistrements. Une sauvegarde JSON est téléchargée avant toute modification.</p><label for="factor-group">Groupe</label><select id="factor-group">${Object.entries(MR_GROUPS).map(([k,g])=>`<option value="${k}">${esc(g.title)}</option>`).join('')}</select><label for="factor-source">Facteur à modifier</label><select id="factor-source"></select><label for="factor-action">Opération</label><select id="factor-action"><option value="merge">Fusionner avec un autre facteur</option><option value="rename">Renommer</option><option value="delete">Supprimer le facteur</option></select><div id="factor-target-wrap"><label for="factor-target">Facteur de destination</label><select id="factor-target"></select></div><button class="button" type="button" id="factor-apply">Appliquer aux enregistrements</button><p class="muted" id="factor-feedback"></p></div><div class="card"><h2>À propos</h2><p>Mon Ressenti · Observer pour comprendre. Comprendre pour agir. Agir pour mieux vivre. · v0.4.13</p><p class="muted">Journal personnel, pas une application médicale. Stockage local.</p></div>`}
+function settings(){return heading('Réglages','Profil, sauvegardes et importations.')+`<div class="card"><h2>Profil</h2><p class="muted">Informations reprises dans les trois rapports. Enregistrement local.</p><div class="mr-profile-fields"><label>Prénom<input id="mr-profile-firstName" type="text" value="${esc(localStorage.getItem('mr-report-firstName')||'')}"></label><label>Nom<input id="mr-profile-lastName" type="text" value="${esc(localStorage.getItem('mr-report-lastName')||'')}"></label><label>Date de naissance<input id="mr-profile-dob" type="date" value="${esc(localStorage.getItem('mr-report-dob')||'')}"></label><label>Date des premiers symptômes<input id="mr-profile-onset" type="date" value="${esc(localStorage.getItem('mr-report-onset')||'')}"></label><label>Localisation initiale<input id="mr-profile-initialLocation" type="text" value="${esc(localStorage.getItem('mr-report-initialLocation')||'')}"></label><label>Date du diagnostic<input id="mr-profile-diagnosisDate" type="date" value="${esc(localStorage.getItem('mr-report-diagnosisDate')||'')}"></label><label>Syndrome / diagnostic déclaré<input id="mr-profile-syndrome" type="text" value="${esc(localStorage.getItem('mr-report-syndrome')||'')}"></label></div><button type="button" class="button" id="mr-profile-save">Enregistrer le profil</button><span id="mr-profile-feedback" class="muted"></span></div><div class="card"><h2>Sauvegarder et restaurer</h2><p class="muted">Sauvegarde complète JSON. La restauration fusionne par identifiant.</p><div class="actions"><button class="button" id="backup">Sauvegarder JSON</button><button class="button secondary" id="csv">Exporter CSV</button><label class="button secondary" for="restore">Importer JSON</label><input type="file" id="restore" accept=".json,application/json" hidden></div></div><div class="card"><h2>Migration MMP · transfert définitif</h2><p>Importer le fichier JSON privé préparé à partir du rapport complet du 13.10.2026. Aucun document n’est envoyé à GitHub.</p><label class="button" for="mmpfile">Choisir le fichier MMP JSON</label><input type="file" id="mmpfile" accept=".json,application/json" hidden><div id="mmp-preview" class="footnote"></div><p class="footnote">Les heures MMP disponibles sont conservées. Les notes des bilans non encore extraites du PDF restent inconnues. Les champs originaux sont conservés.</p><button class="button secondary" id="mmpclear">Effacer uniquement les imports MMP</button></div><div class="card"><h2>Nettoyage de la rééducation</h2><p class="muted">Supprimer l’ancien groupe de cases « Rééducation de la hyposensibilité » créé dans les facteurs de douleur, sans supprimer les autres groupes ni les enregistrements. Une sauvegarde JSON est téléchargée avant toute modification.</p><button type="button" class="button secondary" id="mr-rehab-clean">Nettoyer les anciens champs</button></div><div class="card"><h2>Gestion des facteurs</h2><p class="muted">Renommer, fusionner ou supprimer un terme dans tous les enregistrements. Une sauvegarde JSON est téléchargée avant toute modification.</p><label for="factor-group">Groupe</label><select id="factor-group">${Object.entries(MR_GROUPS).map(([k,g])=>`<option value="${k}">${esc(g.title)}</option>`).join('')}</select><label for="factor-source">Facteur à modifier</label><select id="factor-source"></select><label for="factor-action">Opération</label><select id="factor-action"><option value="merge">Fusionner avec un autre facteur</option><option value="rename">Renommer</option><option value="delete">Supprimer le facteur</option></select><div id="factor-target-wrap"><label for="factor-target">Facteur de destination</label><select id="factor-target"></select></div><button class="button" type="button" id="factor-apply">Appliquer aux enregistrements</button><p class="muted" id="factor-feedback"></p></div><div class="card"><h2>À propos</h2><p>Mon Ressenti · Observer pour comprendre. Comprendre pour agir. Agir pour mieux vivre. · v0.4.14</p><p class="muted">Journal personnel, pas une application médicale. Stockage local.</p></div>`}
 function download(filename,content,mime){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type:mime}));a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}function csvEscape(x){return '"'+String(x??'').replace(/"/g,'""')+'"'}
 
-// Rapport v0.4.13 : l'application reste en mémoire, avec ses événements et sa base locale.
+// Rapport v0.4.14 : l'application reste en mémoire, avec ses événements et sa base locale.
 let mrReportSaved=null;
 window.MonRessentiShowReport=function(html){
   if(mrReportSaved)return;
@@ -330,7 +330,7 @@ window.MonRessentiShowReport=function(html){
   mrReportSaved={original,reportStyle,title};
   while(doc.body.firstChild)document.body.appendChild(doc.body.firstChild);
   document.body.dataset.mrReportMode=doc.body.dataset.mrReportMode||'all';
-  // v0.4.13 : pagination réelle, exécutée AVANT l'impression.
+  // v0.4.14 : pagination réelle, exécutée AVANT l'impression.
   // Les scripts intégrés dans un document DOMParser ne sont pas exécutés lors du transfert.
   (function(){
  function paginate(){
@@ -432,12 +432,12 @@ window.MonRessentiShowReport=function(html){
         if(!panel){
           panel=document.createElement('div');panel.id='mr-print-diagnostic';
           panel.style.cssText='position:fixed;z-index:2147483647;bottom:12px;left:12px;right:12px;background:#fff;color:#123;padding:14px;border:3px solid #187a85;border-radius:10px;box-shadow:0 2px 25px #0006;font:15px system-ui;max-height:55vh;overflow:auto';
-          panel.innerHTML='<strong>Diagnostic impression · v0.4.13</strong><p style="font-size:12px">Test indépendant du rapport : une page de texte neutre, sans donnée personnelle.</p><pre id="mr-print-log" style="white-space:pre-wrap;font:13px system-ui"></pre><button type="button" id="mr-print-minimal" style="padding:9px;margin-right:8px">Tester impression simple</button><button type="button" id="mr-print-dismiss" style="padding:9px">Fermer le diagnostic</button>';
+          panel.innerHTML='<strong>Diagnostic impression · v0.4.14</strong><p style="font-size:12px">Test indépendant du rapport : une page de texte neutre, sans donnée personnelle.</p><pre id="mr-print-log" style="white-space:pre-wrap;font:13px system-ui"></pre><button type="button" id="mr-print-minimal" style="padding:9px;margin-right:8px">Tester impression simple</button><button type="button" id="mr-print-dismiss" style="padding:9px">Fermer le diagnostic</button>';
           panel.querySelector('#mr-print-minimal').onclick=()=>{
             add('Test simple : clic reçu, création d’une feuille neutre');
             // Conserve les deux feuilles et le rapport : seul le rendu imprimé est temporairement remplacé.
             const test=document.createElement('div');test.id='mr-print-minimal-sheet';
-            test.textContent='TEST IMPRESSION — MON RESSENTI v0.4.13';
+            test.textContent='TEST IMPRESSION — MON RESSENTI v0.4.14';
             test.style.cssText='display:none';
             const css=document.createElement('style');
             css.textContent='@media print{body > :not(#mr-print-minimal-sheet){display:none!important}#mr-print-minimal-sheet{display:block!important;position:static!important;font:22px Arial,sans-serif!important;margin:20mm!important;color:#000!important}}';
@@ -509,7 +509,7 @@ function wire(data){
     // Ne remplace ni la page ni le rapport : le CSS print temporaire masque
     // le reste de l'application et affiche uniquement une phrase neutre.
     const test=document.createElement('div');test.id='mr-root-print-test';
-    test.textContent='Test impression Mon Ressenti v0.4.13 — page neutre.';
+    test.textContent='Test impression Mon Ressenti v0.4.14 — page neutre.';
     const style=document.createElement('style');
     style.textContent='@media screen {#mr-root-print-test{display:none}} @media print {body > *:not(#mr-root-print-test){display:none!important} #mr-root-print-test{display:block!important;position:static!important;color:black!important;background:white!important;font:18pt Arial,sans-serif!important;padding:20mm!important}}';
     document.body.append(test,style);
@@ -527,12 +527,12 @@ function wire(data){
       if(!navigator.onLine)throw Error('Appareil hors connexion. Réessaie avec Internet.');
       const paths=['./index.html','./app.js','./report.js','./sw.js'];
       for(const path of paths){
-        const response=await fetch(path+'?diagnostic=0.4.13-'+Date.now(),{cache:'no-store'});
+        const response=await fetch(path+'?diagnostic=0.4.14-'+Date.now(),{cache:'no-store'});
         if(!response.ok)throw Error(path+' : HTTP '+response.status);
         const content=await response.text();
-        if(!content.includes('0.4.13'))throw Error(path+' : le serveur ne fournit pas la v0.4.13');
+        if(!content.includes('0.4.14'))throw Error(path+' : le serveur ne fournit pas la v0.4.14');
       }
-      result.textContent='Les quatre fichiers v0.4.13 sont accessibles. Actualisation du cache…';
+      result.textContent='Les quatre fichiers v0.4.14 sont accessibles. Actualisation du cache…';
       if('caches' in window){
         const names=await caches.keys();
         await Promise.all(names.filter(name=>name.startsWith('mon-ressenti-')).map(name=>caches.delete(name)));
@@ -542,7 +542,7 @@ function wire(data){
         if(registration)await registration.update();
       }
       // Rechargement après contrôle réseau ; aucune suppression de données personnelles.
-      location.replace('./index.html?actualisation=0.4.13-'+Date.now());
+      location.replace('./index.html?actualisation=0.4.14-'+Date.now());
     }catch(error){
       result.textContent='Actualisation interrompue : '+error.message+'. Aucune donnée personnelle modifiée.';
       cacheCheck.disabled=false;
@@ -628,4 +628,4 @@ q.oninput=()=>{if(!caseMode||!choose)render()};$('#lib-cat').onclick=()=>{q.valu
 // Harmonisation des actions sans déplacer les contrôles hors de leurs formulaires.
 function mrFloatActions(){document.querySelectorAll('#screen .actions, dialog .actions').forEach(g=>{if([...g.querySelectorAll(':scope > button')].some(b=>/^(Fermer|Annuler|Enregistrer|← Retour)$/.test(b.textContent.trim())))g.classList.add('mr-floating-actions')});document.querySelectorAll('#lib-root,#lib-search-back').forEach(b=>b.classList.add('mr-lib-back'));document.querySelectorAll('dialog.mr-image-view > button').forEach(b=>b.classList.add('mr-image-close'))}
 new MutationObserver(mrFloatActions).observe(document.body,{childList:true,subtree:true});
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>mrNavigate(b.dataset.page,()=>{editing=null;window.nextType=null;}));(async()=>{try{db=await openDB();await atlasInit();await libInit();await mrMigrateSections();if(mrExtra().length)mrExtraSave(mrExtra());await show('home');if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v=0.4.13',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}catch(e){$('#screen').innerHTML='<div class="warn">Impossible d’ouvrir le stockage local. Vérifie les autorisations du navigateur et évite la navigation privée.</div>';console.error(e)}})();
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>mrNavigate(b.dataset.page,()=>{editing=null;window.nextType=null;}));(async()=>{try{db=await openDB();await atlasInit();await libInit();await mrMigrateSections();if(mrExtra().length)mrExtraSave(mrExtra());await show('home');if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v=0.4.14',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}catch(e){$('#screen').innerHTML='<div class="warn">Impossible d’ouvrir le stockage local. Vérifie les autorisations du navigateur et évite la navigation privée.</div>';console.error(e)}})();
