@@ -14,3 +14,20 @@ const MRKnowledge = (()=>{
  function add(graph,relation,terms,resources){return validate({schemaVersion:1,relations:[...graph.relations,relation]},terms,resources);}
  return Object.freeze({types,empty,validate,neighbors,add});
 })();
+
+/* Phase XXV : simulation pure, aucune écriture. */
+const MRKnowledgeImport=(()=>{
+ const norm=s=>String(s??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ function simulate(p,inv){
+ if(!p||p.format!=='mon-ressenti-knowledge-package'||p.schemaVersion!==1)throw Error('Format de connaissances non reconnu');
+ for(const k of ['notions','resources','associations','libraries'])if(!Array.isArray(p[k])||p[k].length>100000||p[k].some(x=>!x||typeof x!=='object'||Array.isArray(x)))throw Error('Liste invalide : '+k);
+ const index=(a,key)=>{const m=new Map();for(const x of a){if(typeof x[key]!=='string'||!x[key].trim()||m.has(x[key]))throw Error('Identifiant absent ou en double : '+x[key]);m.set(x[key],x);}return m;};
+ const ns=index(p.notions,'id'),rs=index(p.resources,'id'),live=index(inv.terms,'id'),lr=index(inv.resources,'id');
+ const names=new Map();for(const t of inv.terms){for(const n of [t.name,t.commonName,...String(t.synonyms||'').split(';')]){const k=norm(n);if(k){if(!names.has(k))names.set(k,new Set());names.get(k).add(t.id);}}}
+ const counts={existing:0,newCandidates:0,conflicts:0,resourceMatches:0,resourceReview:0,validAssociations:0,invalidAssociations:0,duplicateAssociations:0};const issues=[],notions=[],resources=[],associations=[],seen=new Set();
+ for(const n of ns.values()){if(typeof n.name!=='string'||!norm(n.name))throw Error('Intitulé absent : '+n.id);const matches=[...(names.get(norm(n.name))||[])];let status;if(live.has(n.id)&&norm(live.get(n.id).name)===norm(n.name)){status='existing';}else if(live.has(n.id)||matches.length||!n.id.startsWith('PROP-')){status='conflicts';issues.push({type:'notion',id:n.id,matches});}else status='newCandidates';counts[status]++;notions.push({id:n.id,status,matches});}
+ for(const r of rs.values()){const t=lr.get(r.existingId);const status=t&&norm(t.name)===norm(r.title)?'resourceMatches':'resourceReview';counts[status]++;resources.push({id:r.id,status,existingId:t?.id||null});}
+ for(const a of p.associations){const key=JSON.stringify([a.resourceId,a.category,a.notionId]);let status;if(!rs.has(a.resourceId)||!ns.has(a.notionId)||!['Catalogue','Pathologie','Atlas'].includes(a.category)){status='invalidAssociations';issues.push({type:'association',...a});}else if(seen.has(key))status='duplicateAssociations';else status='validAssociations';seen.add(key);counts[status]++;associations.push({resourceId:a.resourceId,notionId:a.notionId,category:a.category,status});}
+ const summary=`Simulation terminée — aucune donnée modifiée.\nNotions existantes : ${counts.existing}\nNouvelles candidates : ${counts.newCandidates}\nConflits à examiner : ${counts.conflicts}\nRessources rapprochées par ID et titre : ${counts.resourceMatches}\nRessources à vérifier : ${counts.resourceReview}\nAssociations avec références valides : ${counts.validAssociations}\nAssociations invalides : ${counts.invalidAssociations}\nAssociations répétées : ${counts.duplicateAssociations}\nIntitulés de bibliothèques à examiner : ${p.libraries.length}\nRapport JSON préparé. Aucune validation scientifique ni importation.`;
+ return {format:'mon-ressenti-knowledge-simulation',schemaVersion:1,counts,summary,issues,notions,resources,associations};
+ }return Object.freeze({simulate});})();
